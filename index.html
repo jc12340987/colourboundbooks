@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colourbound Books</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #fff8ed;
+      color: #42304d;
+      text-align: center;
+    }
+    header {
+      padding: 90px 20px;
+      background: linear-gradient(135deg, #e9d5ff, #ffe5b4);
+    }
+    h1 { font-size: 3rem; }
+    p { font-size: 1.2rem; }
+    button {
+      padding: 15px 30px;
+      background: #7552a3;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button:hover { background: #543778; }
+    section { padding: 50px 20px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome to Colourbound Books</h1>
+  <p>Where stories come to life through colour.</p>
+  <button onclick="explore()">Begin Your Adventure ✨</button>
+</header>
+
+<section id="books">
+  <h2>Discover a World of Imagination</h2>
+  <p>
+    Explore story-driven colouring books filled with
+    creativity, adventure, and imagination.
+  </p>
+  <h2>Our Adventures</h2>
+  <p>Dungeon Adventures | Four Seasons | Travel | Jobs</p>
+</section>
+
+<script>
+  function explore() {
+    document.getElementById("books").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+</script>
+
+</body>
+</html>
