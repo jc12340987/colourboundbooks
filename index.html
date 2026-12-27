@@ -87,6 +87,27 @@
   box-sizing: border-box;
   cursor: pointer;
 }
+  .travel-palette {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px auto;
+}
+
+.travel-palette button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer;
+  padding: 0;
+}
+
+.travel-palette button:hover {
+  transform: scale(1.15);
+}
   <style>
     
   /* Navigation menu */
@@ -406,6 +427,33 @@ button:hover {
 
     <label for="travelColor">Choose your colour:</label>
     <input type="color" id="travelColor" value="#238b45">
+    <div class="travel-palette">
+
+  <button type="button" style="background:#ff4d4d"
+    onclick="setTravelColor('#ff4d4d')" aria-label="Red"></button>
+
+  <button type="button" style="background:#ff9933"
+    onclick="setTravelColor('#ff9933')" aria-label="Orange"></button>
+
+  <button type="button" style="background:#ffeb3b"
+    onclick="setTravelColor('#ffeb3b')" aria-label="Yellow"></button>
+
+  <button type="button" style="background:#4caf50"
+    onclick="setTravelColor('#4caf50')" aria-label="Green"></button>
+
+  <button type="button" style="background:#2196f3"
+    onclick="setTravelColor('#2196f3')" aria-label="Blue"></button>
+
+  <button type="button" style="background:#9c27b0"
+    onclick="setTravelColor('#9c27b0')" aria-label="Purple"></button>
+
+  <button type="button" style="background:#ff80ab"
+    onclick="setTravelColor('#ff80ab')" aria-label="Pink"></button>
+
+  <button type="button" style="background:#8d6e63"
+    onclick="setTravelColor('#8d6e63')" aria-label="Brown"></button>
+
+</div>
 
     <button type="button" onclick="undoTravel()">
       ↩️ Undo
@@ -551,6 +599,259 @@ button:hover {
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
+  // ==================================
+// COLOURBOUND TRAVEL COLOURING PAGE
+// ==================================
+
+const travelCanvas = document.getElementById("travelCanvas");
+const travelCtx = travelCanvas.getContext("2d");
+
+const travelColor = document.getElementById("travelColor");
+
+const travelImage = new Image();
+
+let travelHistory = [];
+let originalTravelImage = null;
+
+travelImage.onload = function () {
+
+  travelCanvas.width = travelImage.width;
+  travelCanvas.height = travelImage.height;
+
+  travelCtx.drawImage(travelImage, 0, 0);
+
+  originalTravelImage = travelCtx.getImageData(
+    0,
+    0,
+    travelCanvas.width,
+    travelCanvas.height
+  );
+
+  travelHistory = [];
+};
+
+travelImage.onerror = function () {
+  console.error("Could not load travel-colouring.png");
+};
+
+travelImage.src = "travel-colouring.png";
+
+// Convert click position to canvas coordinates
+
+function getTravelPosition(event) {
+
+  const rect = travelCanvas.getBoundingClientRect();
+
+  return {
+    x: Math.floor(
+      (event.clientX - rect.left) *
+      travelCanvas.width / rect.width
+    ),
+
+    y: Math.floor(
+      (event.clientY - rect.top) *
+      travelCanvas.height / rect.height
+    )
+  };
+}
+
+// Convert HEX colour to RGB
+
+function hexToRGB(hex) {
+
+  return {
+    r: parseInt(hex.substring(1, 3), 16),
+    g: parseInt(hex.substring(3, 5), 16),
+    b: parseInt(hex.substring(5, 7), 16)
+  };
+}
+
+// Fill an enclosed area
+
+function floodFillTravel(startX, startY, fillColor) {
+
+  const width = travelCanvas.width;
+  const height = travelCanvas.height;
+
+  const imageData = travelCtx.getImageData(
+    0, 0, width, height
+  );
+
+  const data = imageData.data;
+
+  const startIndex = (startY * width + startX) * 4;
+
+  const targetR = data[startIndex];
+  const targetG = data[startIndex + 1];
+  const targetB = data[startIndex + 2];
+
+  const tolerance = 35;
+
+  // Avoid colouring dark outlines
+  if (
+    targetR < 100 &&
+    targetG < 100 &&
+    targetB < 100
+  ) {
+    return false;
+  }
+
+  const stack = [[startX, startY]];
+  const visited = new Uint8Array(width * height);
+
+  let changed = false;
+
+  while (stack.length > 0) {
+
+    const [x, y] = stack.pop();
+
+    if (x < 0 || y < 0 || x >= width || y >= height) {
+      continue;
+    }
+
+    const pixel = y * width + x;
+
+    if (visited[pixel]) {
+      continue;
+    }
+
+    visited[pixel] = 1;
+
+    const index = pixel * 4;
+
+    const r = data[index];
+    const g = data[index + 1];
+    const b = data[index + 2];
+
+    // Preserve dark outlines
+    if (r < 150 && g < 150 && b < 150) {
+      continue;
+    }
+
+    if (
+      Math.abs(r - targetR) > tolerance ||
+      Math.abs(g - targetG) > tolerance ||
+      Math.abs(b - targetB) > tolerance
+    ) {
+      continue;
+    }
+
+    data[index] = fillColor.r;
+    data[index + 1] = fillColor.g;
+    data[index + 2] = fillColor.b;
+    data[index + 3] = 255;
+
+    changed = true;
+
+    stack.push(
+      [x + 1, y],
+      [x - 1, y],
+      [x, y + 1],
+      [x, y - 1]
+    );
+  }
+
+  if (changed) {
+    travelCtx.putImageData(imageData, 0, 0);
+  }
+
+  return changed;
+}
+
+// Click to colour
+
+travelCanvas.addEventListener("click", function(event) {
+
+  if (!originalTravelImage) return;
+
+  const position = getTravelPosition(event);
+
+  if (
+    position.x < 0 ||
+    position.y < 0 ||
+    position.x >= travelCanvas.width ||
+    position.y >= travelCanvas.height
+  ) {
+    return;
+  }
+
+  const previousState = travelCtx.getImageData(
+    0, 0,
+    travelCanvas.width,
+    travelCanvas.height
+  );
+
+  const selectedColor = hexToRGB(travelColor.value);
+
+  const changed = floodFillTravel(
+    position.x,
+    position.y,
+    selectedColor
+  );
+
+  if (changed) {
+    travelHistory.push(previousState);
+
+    // Limit undo history to 10 steps
+    if (travelHistory.length > 10) {
+      travelHistory.shift();
+    }
+  }
+
+});
+
+// Undo
+
+function undoTravel() {
+
+  if (travelHistory.length === 0) {
+    alert("Nothing to undo yet!");
+    return;
+  }
+
+  const previousState = travelHistory.pop();
+
+  travelCtx.putImageData(previousState, 0, 0);
+}
+
+// Start over
+
+function resetTravel() {
+
+  if (!originalTravelImage) return;
+
+  if (confirm("Start over with a blank colouring page?")) {
+
+    travelCtx.putImageData(
+      originalTravelImage,
+      0,
+      0
+    );
+
+    travelHistory = [];
+  }
+}
+
+// Download picture
+
+function downloadTravel() {
+
+  if (!originalTravelImage) {
+    alert("The colouring page is still loading.");
+    return;
+  }
+
+  const link = document.createElement("a");
+
+  link.download = "colourbound-travel-masterpiece.png";
+
+  link.href = travelCanvas.toDataURL("image/png");
+
+  link.click();
+}
+  function setTravelColor(color) {
+  travelColor.value = color;
+}
 </script>
 
 </body>
