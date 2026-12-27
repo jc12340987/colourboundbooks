@@ -685,7 +685,7 @@ function floodFillTravel(startX, startY, fillColor) {
   const targetG = data[startIndex + 1];
   const targetB = data[startIndex + 2];
 
-  const tolerance = 35;
+  const tolerance = 15;
 
   // Avoid colouring dark outlines
   if (
@@ -723,10 +723,12 @@ function floodFillTravel(startX, startY, fillColor) {
     const g = data[index + 1];
     const b = data[index + 2];
 
-    // Preserve dark outlines
-    if (r < 150 && g < 150 && b < 150) {
-      continue;
-    }
+   // Protect dark outlines and eye details
+const brightness = (r + g + b) / 3;
+
+if (brightness < 220) {
+  continue;
+}
 
     if (
       Math.abs(r - targetR) > tolerance ||
