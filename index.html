@@ -6,7 +6,78 @@
   <title>Colourbound Books</title>
  
   <style>
-    
+
+    /* Additional Colourbound Adventures */
+
+#adventure-colouring {
+  background: linear-gradient(135deg, #e0f7e9, #d9f1ff);
+  padding: 50px 20px;
+}
+
+#adventure-colouring[hidden] {
+  display: none;
+}
+
+.adventure-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
+}
+
+.adventure-tools button {
+  background: #238b45;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.adventure-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.adventure-palette button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.adventure-tools button:hover {
+  transform: scale(1.08);
+}
+
+.adventure-tools button:focus-visible {
+  outline: 3px solid #176b35;
+  outline-offset: 3px;
+}
+
+#adventureCanvas {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  margin: 20px auto;
+  background: white;
+  border: 4px solid #238b45;
+  border-radius: 15px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+#adventure-status {
+  font-size: 15px;
+  color: #245b45;
+}
     /* Colourbound Colouring Gallery */
 
 #colouring-gallery {
@@ -499,46 +570,51 @@ button:hover {
     your Colourbound adventure to life!
   </p>
 
-  <div class="gallery-grid">
+<div class="gallery-grid">
 
-    <button type="button" class="gallery-card"
-            onclick="openColouringPage('travel')">
-      <img src="travel.jpg" alt="Colourbound Travel cover">
-      <h3>🌎 Colourbound Travel</h3>
-      <span class="available">🎨 Colour Now!</span>
-    </button>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('travel')">
+    <img src="travel.jpg" alt="Colourbound Travel">
+    <h3>🌎 Colourbound Travel</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-    <div class="gallery-card coming-card">
-      <img src="dungeon.jpg" alt="Colourbound Dungeon Adventures cover">
-      <h3>🏰 Dungeon Adventures</h3>
-      <span class="coming">Coming Soon</span>
-    </div>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('dungeon')">
+    <img src="dungeon.jpg" alt="Dungeon Adventures">
+    <h3>🏰 Dungeon Adventures</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-    <div class="gallery-card coming-card">
-      <img src="space.jpg" alt="Colourbound Space Adventures cover">
-      <h3>🚀 Space Adventures</h3>
-      <span class="coming">Coming Soon</span>
-    </div>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('space')">
+    <img src="space.jpg" alt="Space Adventures">
+    <h3>🚀 Space Adventures</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-    <div class="gallery-card coming-card">
-      <img src="seasons.jpg" alt="Colourbound 4 Seasons cover">
-      <h3>🌳 4 Seasons</h3>
-      <span class="coming">Coming Soon</span>
-    </div>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('seasons')">
+    <img src="seasons.jpg" alt="4 Seasons">
+    <h3>🌳 Colourbound 4 Seasons</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-    <div class="gallery-card coming-card">
-      <img src="jobs.jpg" alt="Colourbound Jobs cover">
-      <h3>👷 Colourbound Jobs</h3>
-      <span class="coming">Coming Soon</span>
-    </div>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('jobs')">
+    <img src="jobs.jpg" alt="Colourbound Jobs">
+    <h3>👷 Colourbound Jobs</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-    <div class="gallery-card coming-card">
-      <img src="bible.jpg" alt="Colourbound Bible Edition cover">
-      <h3>📖 Bible Edition</h3>
-      <span class="coming">Coming Soon</span>
-    </div>
+  <button type="button" class="gallery-card"
+          onclick="openColouringPage('bible')">
+    <img src="bible.jpg" alt="Bible Edition">
+    <h3>📖 Bible Edition</h3>
+    <span class="available">🎨 Colour Now!</span>
+  </button>
 
-  </div>
+</div>
 
 </section>
   <section id="travel-colouring">
@@ -611,7 +687,74 @@ button:hover {
   </canvas>
 
 </section>
+<section id="adventure-colouring" hidden>
 
+  <h2 id="adventure-title">
+    Colourbound Colouring Adventure
+  </h2>
+
+  <p>
+    Choose your favourite colours and bring
+    your adventure to life!
+  </p>
+
+  <div class="adventure-tools">
+
+    <label for="adventureColor">
+      🌈 Choose a colour:
+    </label>
+
+    <input type="color"
+           id="adventureColor"
+           value="#238b45">
+
+    <div class="adventure-palette">
+      <button type="button" data-color="#ff4d4d" aria-label="Red"></button>
+      <button type="button" data-color="#ff9933" aria-label="Orange"></button>
+      <button type="button" data-color="#ffeb3b" aria-label="Yellow"></button>
+      <button type="button" data-color="#4caf50" aria-label="Green"></button>
+      <button type="button" data-color="#2196f3" aria-label="Blue"></button>
+      <button type="button" data-color="#9c27b0" aria-label="Purple"></button>
+      <button type="button" data-color="#ff80ab" aria-label="Pink"></button>
+      <button type="button" data-color="#8d6e63" aria-label="Brown"></button>
+    </div>
+
+    <button type="button" onclick="undoAdventure()">
+      ↩️ Undo
+    </button>
+
+    <button type="button" onclick="resetAdventure()">
+      🔄 Start Over
+    </button>
+
+    <button type="button" onclick="downloadAdventure()">
+      💾 Download Picture
+    </button>
+
+    <a id="adventureAmazon"
+       class="buy-button"
+       target="_blank"
+       rel="noopener noreferrer">
+      📚 Discover the Book
+    </a>
+
+  </div>
+
+  <p id="adventure-status" role="status"></p>
+
+  <canvas id="adventureCanvas"
+          width="700"
+          height="900"
+          aria-label="Interactive Colourbound colouring page">
+  </canvas>
+
+  <p>
+    <a href="#colouring-gallery">
+      ← Back to Colouring Gallery
+    </a>
+  </p>
+
+</section>
 <section id="adventures">
   <h2>🗝️ Colourbound Adventures</h2>
   <p>Exciting interactive adventures are coming soon!</p>
@@ -1032,21 +1175,351 @@ function downloadTravel() {
 }
   // Open a colouring activity from the gallery
 
+// =======================================
+// COLOURBOUND ADVENTURE COLOURING SYSTEM
+// =======================================
+
+// One colouring page per adventure
+
+const adventureBooks = {
+
+  dungeon: {
+    title: "🏰 Colourbound Dungeon Adventures",
+    image: "dungeon-colouring.png",
+    amazon: "https://a.co/d/07YGGGFf"
+  },
+
+  space: {
+    title: "🚀 Colourbound Space Adventures",
+    image: "space-colouring.png",
+    amazon: "https://a.co/d/0alGlwn0"
+  },
+
+  seasons: {
+    title: "🌳 Colourbound 4 Seasons",
+    image: "seasons-colouring.png",
+    amazon: "https://a.co/d/042QHtOQ"
+  },
+
+  jobs: {
+    title: "👷 Colourbound Jobs",
+    image: "jobs-colouring.png",
+    amazon: "https://a.co/d/03zXdP0Y"
+  },
+
+  bible: {
+    title: "📖 Colourbound Bible Edition",
+    image: "bible-colouring.png",
+    amazon: "https://a.co/d/03aVUdnX"
+  }
+
+};
+
+const adventureCanvas =
+  document.getElementById("adventureCanvas");
+
+const adventureCtx =
+  adventureCanvas.getContext("2d");
+
+const adventureColor =
+  document.getElementById("adventureColor");
+
+const adventureSection =
+  document.getElementById("adventure-colouring");
+
+const adventureStatus =
+  document.getElementById("adventure-status");
+
+let adventureOriginal = null;
+let adventureHistory = [];
+let currentAdventure = "";
+let adventureLoadId = 0;
+
+
+// Open selected adventure
+
 function openColouringPage(book) {
 
+  // Keep the existing Travel system
   if (book === "travel") {
 
-    const travelSection =
-      document.getElementById("travel-colouring");
-
-    if (travelSection) {
-      travelSection.scrollIntoView({
+    document.getElementById("travel-colouring")
+      .scrollIntoView({
         behavior: "smooth",
         block: "start"
       });
+
+    return;
+  }
+
+  const selected = adventureBooks[book];
+
+  if (!selected) return;
+
+  currentAdventure = book;
+  adventureOriginal = null;
+  adventureHistory = [];
+
+  const loadId = ++adventureLoadId;
+
+  document.getElementById("adventure-title")
+    .textContent = selected.title;
+
+  document.getElementById("adventureAmazon")
+    .href = selected.amazon;
+
+  adventureSection.hidden = false;
+
+  adventureStatus.textContent =
+    "Loading your colouring adventure...";
+
+  adventureCtx.clearRect(
+    0, 0,
+    adventureCanvas.width,
+    adventureCanvas.height
+  );
+
+  const image = new Image();
+
+  image.onload = function() {
+
+    if (loadId !== adventureLoadId) return;
+
+    adventureCanvas.width = image.width;
+    adventureCanvas.height = image.height;
+
+    adventureCtx.drawImage(image, 0, 0);
+
+    adventureOriginal = adventureCtx.getImageData(
+      0, 0,
+      adventureCanvas.width,
+      adventureCanvas.height
+    );
+
+    adventureStatus.textContent =
+      "Choose a colour and click inside an outlined area!";
+
+  };
+
+  image.onerror = function() {
+
+    if (loadId !== adventureLoadId) return;
+
+    adventureStatus.textContent =
+      "Sorry, this colouring page could not be loaded. Check its filename.";
+
+  };
+
+  image.src = selected.image;
+
+  adventureSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+
+// Colour palette
+
+document.querySelectorAll(
+  ".adventure-palette button"
+).forEach(button => {
+
+  const color = button.dataset.color;
+
+  button.style.background = color;
+
+  button.addEventListener("click", function() {
+    adventureColor.value = color;
+  });
+
+});
+
+
+// Convert click coordinates
+
+function getAdventurePosition(event) {
+
+  const rect =
+    adventureCanvas.getBoundingClientRect();
+
+  return {
+
+    x: Math.floor(
+      (event.clientX - rect.left) *
+      adventureCanvas.width / rect.width
+    ),
+
+    y: Math.floor(
+      (event.clientY - rect.top) *
+      adventureCanvas.height / rect.height
+    )
+
+  };
+
+}
+
+
+// Click-to-fill colouring
+
+adventureCanvas.addEventListener(
+  "click",
+  function(event) {
+
+    if (!adventureOriginal) return;
+
+    const pos = getAdventurePosition(event);
+
+    const width = adventureCanvas.width;
+    const height = adventureCanvas.height;
+
+    if (
+      pos.x < 0 || pos.y < 0 ||
+      pos.x >= width || pos.y >= height
+    ) return;
+
+    const before = adventureCtx.getImageData(
+      0, 0, width, height
+    );
+
+    const imageData = adventureCtx.getImageData(
+      0, 0, width, height
+    );
+
+    const data = imageData.data;
+
+    const startPixel = pos.y * width + pos.x;
+    const startIndex = startPixel * 4;
+
+    const target = [
+      data[startIndex],
+      data[startIndex + 1],
+      data[startIndex + 2]
+    ];
+
+    // Don't fill dark outlines
+    if (target.every(value => value < 100)) return;
+
+    const rgb = hexToRGB(adventureColor.value);
+
+    const visited = new Uint8Array(width * height);
+    const stack = [startPixel];
+
+    const tolerance = 15;
+    let changed = false;
+
+    while (stack.length) {
+
+      const pixel = stack.pop();
+
+      if (visited[pixel]) continue;
+
+      visited[pixel] = 1;
+
+      const index = pixel * 4;
+
+      const r = data[index];
+      const g = data[index + 1];
+      const b = data[index + 2];
+
+      // Preserve black and grey outlines
+      if ((r + g + b) / 3 < 220) continue;
+
+      if (
+        Math.abs(r - target[0]) > tolerance ||
+        Math.abs(g - target[1]) > tolerance ||
+        Math.abs(b - target[2]) > tolerance
+      ) continue;
+
+      data[index] = rgb.r;
+      data[index + 1] = rgb.g;
+      data[index + 2] = rgb.b;
+      data[index + 3] = 255;
+
+      changed = true;
+
+      const x = pixel % width;
+      const y = Math.floor(pixel / width);
+
+      if (x > 0) stack.push(pixel - 1);
+      if (x < width - 1) stack.push(pixel + 1);
+      if (y > 0) stack.push(pixel - width);
+      if (y < height - 1) stack.push(pixel + width);
+
+    }
+
+    if (changed) {
+
+      adventureHistory.push(before);
+
+      if (adventureHistory.length > 10) {
+        adventureHistory.shift();
+      }
+
+      adventureCtx.putImageData(
+        imageData, 0, 0
+      );
+
     }
 
   }
+);
+
+
+// Undo
+
+function undoAdventure() {
+
+  if (!adventureHistory.length) {
+    alert("Nothing to undo yet!");
+    return;
+  }
+
+  adventureCtx.putImageData(
+    adventureHistory.pop(), 0, 0
+  );
+
+}
+
+
+// Start Over
+
+function resetAdventure() {
+
+  if (!adventureOriginal) return;
+
+  if (confirm("Start this colouring page over?")) {
+
+    adventureCtx.putImageData(
+      adventureOriginal, 0, 0
+    );
+
+    adventureHistory = [];
+
+  }
+
+}
+
+
+// Download
+
+function downloadAdventure() {
+
+  if (!adventureOriginal) {
+    alert("Please wait for the picture to load.");
+    return;
+  }
+
+  const link = document.createElement("a");
+
+  link.download =
+    "colourbound-" + currentAdventure + "-artwork.png";
+
+  link.href =
+    adventureCanvas.toDataURL("image/png");
+
+  link.click();
 
 }
 </script>
