@@ -611,7 +611,13 @@ const travelCtx = travelCanvas.getContext("2d");
 const travelColor = document.getElementById("travelColor");
 
 const travelImage = new Image();
-
+// Protect the bear and cat's eyes
+const protectedEyes = [
+  { x: 392, y: 397, radiusX: 12, radiusY: 19 },
+  { x: 463, y: 416, radiusX: 12, radiusY: 19 },
+  { x: 626, y: 435, radiusX: 12, radiusY: 19 },
+  { x: 693, y: 457, radiusX: 12, radiusY: 19 }
+];
 let travelHistory = [];
 let originalTravelImage = null;
 
@@ -710,7 +716,20 @@ function floodFillTravel(startX, startY, fillColor) {
     if (x < 0 || y < 0 || x >= width || y >= height) {
       continue;
     }
+// Prevent colour from entering protected eye areas
+const scaleX = width / 1080;
+const scaleY = height / 1080;
 
+const insideProtectedEye = protectedEyes.some(eye => {
+  const dx = (x - eye.x * scaleX) / (eye.radiusX * scaleX);
+  const dy = (y - eye.y * scaleY) / (eye.radiusY * scaleY);
+
+  return dx * dx + dy * dy <= 1;
+});
+
+if (insideProtectedEye) {
+  continue;
+}
     const pixel = y * width + x;
 
     if (visited[pixel]) {
