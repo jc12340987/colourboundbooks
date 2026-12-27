@@ -611,12 +611,41 @@ const travelCtx = travelCanvas.getContext("2d");
 const travelColor = document.getElementById("travelColor");
 
 const travelImage = new Image();
-// Protect the bear and cat's eyes
+// Precise eye protection for the bear and cat
 const protectedEyes = [
-  { x: 392, y: 397, radiusX: 12, radiusY: 19 },
-  { x: 463, y: 416, radiusX: 12, radiusY: 19 },
-  { x: 626, y: 435, radiusX: 12, radiusY: 19 },
-  { x: 693, y: 457, radiusX: 12, radiusY: 19 }
+
+  // Bear's left eye
+  {
+    x: 392,
+    y: 397,
+    radiusX: 8,
+    radiusY: 14
+  },
+
+  // Bear's right eye
+  {
+    x: 463,
+    y: 420,
+    radiusX: 8,
+    radiusY: 14
+  },
+
+  // Cat's left eye
+  {
+    x: 626,
+    y: 441,
+    radiusX: 8,
+    radiusY: 14
+  },
+
+  // Cat's right eye
+  {
+    x: 693,
+    y: 456,
+    radiusX: 8,
+    radiusY: 14
+  }
+
 ];
 let travelHistory = [];
 let originalTravelImage = null;
