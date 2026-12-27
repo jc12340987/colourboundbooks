@@ -4,6 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Colourbound Books</title>
+  /* Colourbound Colouring Corner */
+
+#colouring {
+  background: linear-gradient(135deg, #e0f7e9, #d9f1ff);
+  padding: 50px 20px;
+}
+
+.colouring-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
+}
+
+.colouring-tools button {
+  background: #238b45;
+  color: white;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.colouring-tools button:hover {
+  background: #176b35;
+}
+
+#colourCanvas {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  margin: 20px auto;
+  background: white;
+  border: 4px solid #238b45;
+  border-radius: 15px;
+  box-sizing: border-box;
+  cursor: crosshair;
+  touch-action: none;
+}
   <style>
     
   /* Navigation menu */
@@ -270,8 +312,44 @@ button:hover {
 </div>
 </section>
 <section id="colouring">
-  <h2>🎨 Colouring Corner</h2>
-  <p>Fun colouring activities are coming soon!</p>
+
+  <h2>🎨 Colourbound Colouring Corner</h2>
+
+  <p>
+    Let your imagination run wild!
+    Choose your favourite colours and create
+    your very own masterpiece.
+  </p>
+
+  <div class="colouring-tools">
+
+    <label for="paintColor">Choose a colour:</label>
+    <input type="color" id="paintColor" value="#238b45">
+
+    <label for="brushSize">Brush size:</label>
+    <input type="range" id="brushSize"
+           min="2" max="40" value="8">
+
+    <button type="button" onclick="useEraser()">
+      🧽 Eraser
+    </button>
+
+    <button type="button" onclick="clearCanvas()">
+      🔄 Start Over
+    </button>
+
+    <button type="button" onclick="downloadArt()">
+      💾 Download Artwork
+    </button>
+
+  </div>
+
+  <canvas id="colourCanvas"
+          width="700"
+          height="450"
+          aria-label="Interactive drawing canvas">
+  </canvas>
+
 </section>
 
 <section id="adventures">
@@ -297,6 +375,97 @@ button:hover {
     document.getElementById("books").scrollIntoView({
       behavior: "smooth"
     });
+  }
+
+  const canvas = document.getElementById("colourCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const paintColor = document.getElementById("paintColor");
+  const brushSize = document.getElementById("brushSize");
+
+  let drawing = false;
+  let erasing = false;
+
+  // White canvas background
+  function fillBackground() {
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  fillBackground();
+
+  function getPosition(event) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: (event.clientX - rect.left) * canvas.width / rect.width,
+      y: (event.clientY - rect.top) * canvas.height / rect.height
+    };
+  }
+
+  function startDrawing(event) {
+    if (drawing) return;
+
+    drawing = true;
+    canvas.setPointerCapture(event.pointerId);
+
+    const pos = getPosition(event);
+
+    ctx.beginPath();
+    ctx.moveTo(pos.x, pos.y);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = erasing ? "white" : paintColor.value;
+    ctx.lineWidth = brushSize.value;
+
+    // Draw a dot when tapped
+    ctx.lineTo(pos.x + 0.01, pos.y);
+    ctx.stroke();
+  }
+
+  function draw(event) {
+    if (!drawing) return;
+
+    const pos = getPosition(event);
+
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+  }
+
+  function stopDrawing() {
+    if (!drawing) return;
+
+    drawing = false;
+    ctx.closePath();
+  }
+
+  canvas.addEventListener("pointerdown", startDrawing);
+  canvas.addEventListener("pointermove", draw);
+  canvas.addEventListener("pointerup", stopDrawing);
+  canvas.addEventListener("pointercancel", stopDrawing);
+  canvas.addEventListener("lostpointercapture", stopDrawing);
+
+  paintColor.addEventListener("input", function() {
+    erasing = false;
+  });
+
+  function useEraser() {
+    erasing = true;
+  }
+
+  function clearCanvas() {
+    if (confirm("Start a new drawing? Your current artwork will be erased.")) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      fillBackground();
+      erasing = false;
+    }
+  }
+
+  function downloadArt() {
+    const link = document.createElement("a");
+    link.download = "colourbound-artwork.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
   }
 </script>
 
