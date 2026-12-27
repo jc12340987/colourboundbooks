@@ -74,6 +74,40 @@ button:hover {
 .book-card {
   overflow: hidden;
 }
+    .buy-button {
+  display: inline-block;
+  background: #238b45;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.buy-button:hover {
+  background: #176b35;
+  transform: scale(1.05);
+}
+
+.book-card a img {
+  cursor: pointer;
+}
+
+.book-card a:focus-visible {
+  outline: 3px solid #176b35;
+  outline-offset: 4px;
+}
+
+.coming-soon {
+  display: inline-block;
+  color: #245b45;
+  font-size: 14px;
+  margin-top: 10px;
+}
   </style>
 </head>
 <body>
@@ -95,38 +129,65 @@ button:hover {
 <div class="book-container">
 
   <div class="book-card">
-    <img src="dungeon.jpg" alt="Colourbound Dungeon Adventures">
+    <a href="https://a.co/d/07YGGGFf" target="_blank" rel="noopener noreferrer">
+      <img src="dungeon.jpg" alt="Colourbound Dungeon Adventures">
+    </a>
     <h3>Colourbound Dungeon Adventures</h3>
+    <a class="buy-button" href="https://a.co/d/07YGGGFf" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="space.jpg" alt="Colourbound Space Adventures">
+    <a href="https://a.co/d/0alGlwn0" target="_blank" rel="noopener noreferrer">
+      <img src="space.jpg" alt="Colourbound Space Adventures">
+    </a>
     <h3>Colourbound Space Adventures</h3>
+    <a class="buy-button" href="https://a.co/d/0alGlwn0" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="bible.jpg" alt="Colourbound Bible Edition">
+    <a href="https://a.co/d/03aVUdnX" target="_blank" rel="noopener noreferrer">
+      <img src="bible.jpg" alt="Colourbound Bible Edition">
+    </a>
     <h3>Colourbound Bible Edition</h3>
+    <a class="buy-button" href="https://a.co/d/03aVUdnX" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="seasons.jpg" alt="Colourbound 4 Seasons">
+    <a href="https://a.co/d/042QHtOQ" target="_blank" rel="noopener noreferrer">
+      <img src="seasons.jpg" alt="Colourbound 4 Seasons">
+    </a>
     <h3>Colourbound 4 Seasons</h3>
+    <a class="buy-button" href="https://a.co/d/042QHtOQ" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="jobs.jpg" alt="Colourbound Jobs">
+    <a href="https://a.co/d/03zXdP0Y" target="_blank" rel="noopener noreferrer">
+      <img src="jobs.jpg" alt="Colourbound Jobs">
+    </a>
     <h3>Colourbound Jobs</h3>
+    <a class="buy-button" href="https://a.co/d/03zXdP0Y" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="travel.jpg" alt="Colourbound Travel">
+    <a href="https://a.co/d/08MbVJJ2" target="_blank" rel="noopener noreferrer">
+      <img src="travel.jpg" alt="Colourbound Travel">
+    </a>
     <h3>Colourbound Travel</h3>
+    <a class="buy-button" href="https://a.co/d/08MbVJJ2" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
   <div class="book-card">
-    <img src="fable.jpg" alt="Fable the Fox: The Wishing Stone">
+    <img src="quest.jpg" alt="Colourbound Quest">
+    <h3>Colourbound Quest</h3>
+    <span class="coming-soon">Explore Colourbound Quest</span>
+  </div>
+
+  <div class="book-card">
+    <a href="https://a.co/d/0i560JTC" target="_blank" rel="noopener noreferrer">
+      <img src="fable.jpg" alt="Fable the Fox: The Wishing Stone">
+    </a>
     <h3>Fable the Fox: The Wishing Stone</h3>
+    <a class="buy-button" href="https://a.co/d/0i560JTC" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
   </div>
 
 </div>
