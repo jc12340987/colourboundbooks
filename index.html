@@ -7,181 +7,149 @@
  
   <style>
     
-    /* COLOURBOUND DUNGEON GAME */
+    /* COLOURBOUND 3D ESCAPE ROOM */
 
-.dungeon-game {
+.escape-game {
   background: linear-gradient(135deg, #d4f5dc, #d6efff);
-  padding: 60px 20px;
+  padding: 60px 15px;
 }
 
-.dungeon-room {
-  max-width: 800px;
-  margin: 35px auto;
-  padding: 30px 20px;
+.escape-container {
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.escape-scene {
+  position: relative;
+  width: 100%;
+  border: 5px solid #8d7548;
+  border-radius: 18px;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.escape-background {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.escape-hotspot {
+  position: absolute;
+  padding: 0;
+  background: rgba(255,235,140,0.08);
+  border: 2px solid rgba(255,235,140,0.35);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.escape-hotspot:hover,
+.escape-hotspot:focus-visible {
+  background: rgba(255,235,140,0.3);
+  box-shadow: 0 0 20px #ffe39a;
+  outline: 2px solid #ffe39a;
+}
+
+.cabinet-spot {
+  left: 0%;
+  top: 44%;
+  width: 27%;
+  height: 37%;
+}
+
+.rock-spot {
+  left: 4%;
+  top: 83%;
+  width: 12%;
+  height: 13%;
+}
+
+.chest-spot {
+  left: 72%;
+  top: 50%;
+  width: 27%;
+  height: 34%;
+}
+
+.lever-spot {
+  left: 64%;
+  top: 34%;
+  width: 7%;
+  height: 20%;
+}
+
+.plaque-spot {
+  left: 73%;
+  top: 18%;
+  width: 26%;
+  height: 28%;
+}
+
+.door-spot {
+  left: 37%;
+  top: 18%;
+  width: 25%;
+  height: 53%;
+}
+
+.escape-interface {
   background: #263b42;
   color: white;
-  border: 5px solid #b89b57;
-  border-radius: 25px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
-}
-
-.dungeon-room h3 {
-  color: #ffe39a;
-  font-size: 1.6rem;
-}
-
-.dungeon-room p {
-  line-height: 1.6;
-}
-
-.dungeon-scene {
-  position: relative;
-  height: 320px;
-  max-width: 650px;
-  margin: 25px auto;
-  overflow: hidden;
-  border: 4px solid #8d7548;
+  padding: 25px;
   border-radius: 18px;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 47px,
-      rgba(0,0,0,0.25) 48px,
-      rgba(0,0,0,0.25) 50px
-    ),
-    linear-gradient(135deg, #566b6d, #24373c);
+  margin-top: 20px;
 }
 
-.dungeon-decoration {
-  position: absolute;
-  font-size: 45px;
-  pointer-events: none;
+.escape-interface h3 {
+  color: #ffe39a;
 }
 
-.torch-left {
-  top: 20%;
-  left: 10%;
-}
-
-.torch-right {
-  top: 20%;
-  right: 10%;
-}
-
-.dungeon-door {
-  top: 35%;
-  left: 43%;
-  font-size: 90px;
-}
-
-.dungeon-rock {
-  bottom: 8%;
-  right: 17%;
-}
-
-#hidden-key {
-  position: absolute;
-  bottom: 12%;
-  left: 18%;
-  padding: 8px;
-  background: transparent;
-  border: none;
-  font-size: 36px;
-  cursor: pointer;
-  transform: rotate(-25deg);
-  transition: transform 0.3s ease;
-}
-
-#hidden-key:hover {
-  transform: rotate(0deg) scale(1.3);
-}
-
-#hidden-key:focus-visible {
-  outline: 3px solid #ffe39a;
-  outline-offset: 3px;
-}
-
-.riddle-answers {
+#escape-inventory {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 15px;
-  margin: 30px 0;
+  gap: 12px;
+  margin: 20px auto;
 }
 
-.riddle-answers button {
-  background: #238b45;
-  color: white;
-  border-radius: 25px;
-  padding: 15px 25px;
+.inventory-item {
+  background: #d4f5dc;
+  color: #174b3a;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: bold;
 }
 
-.riddle-answers button:hover {
-  background: #176b35;
+#escape-message {
+  min-height: 55px;
+  line-height: 1.5;
 }
 
-.treasure-chest {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  margin: 30px auto;
-  padding: 25px;
-  font-size: 65px;
-  background: transparent;
-  border: 2px solid #ffe39a;
+#escape-actions button {
+  margin: 8px;
+}
+
+#escape-victory {
+  background: #e0f7e9;
+  padding: 30px;
   border-radius: 20px;
+  margin-top: 20px;
 }
 
-.treasure-chest span {
-  font-size: 18px;
-  color: white;
-}
-
-.victory-treasure {
-  font-size: 65px;
-  margin: 25px auto;
-  animation: treasureBounce 1.5s ease-in-out infinite;
-}
-
-@keyframes treasureBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.restart-dungeon {
-  margin-top: 30px;
-  background: #238b45;
-  color: white;
-}
-
-.dungeon-room [hidden] {
-  display: none !important;
+#escape-victory[hidden] {
+  display: none;
 }
 
 @media (max-width: 600px) {
-  .dungeon-scene {
-    height: 250px;
+  .escape-hotspot {
+    border-width: 1px;
+    border-radius: 5px;
   }
 
-  .dungeon-door {
-    font-size: 65px;
-  }
-
-  .dungeon-decoration {
-    font-size: 35px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .victory-treasure {
-    animation: none;
+  .escape-interface {
+    padding: 18px 10px;
   }
 }
 
@@ -1439,152 +1407,92 @@ button:hover {
   </p>
 
 </section>
-<section id="adventures" class="dungeon-game">
+<section id="adventures" class="escape-game">
 
-  <h2>🏰 Colourbound Dungeon Adventures</h2>
-
-  <p>
-    Welcome, brave adventurer!
-    A mysterious treasure awaits deep inside
-    the Colourbound Dungeon.
-  </p>
+  <h2>🏰 Colourbound Dungeon Escape</h2>
 
   <p>
-    Find the hidden key, solve the riddle,
-    and unlock the treasure!
+    You've entered a mysterious dungeon.
+    Explore the room, collect objects,
+    solve puzzles, and find your way out!
   </p>
 
-  <div class="dungeon-room">
+  <div class="escape-container">
 
-    <h3 id="dungeon-title">
-      🗝️ Level 1: Find the Hidden Key
-    </h3>
+    <div class="escape-scene">
 
-    <p id="dungeon-message" role="status" aria-live="polite">
-      Look carefully around the dungeon.
-      Can you find the golden key?
-    </p>
+      <img
+        src="colourbound-dungeon-room.png"
+        alt="A mysterious 3D dungeon with a cabinet, locked door, lever, treasure chest and stone plaque"
+        class="escape-background"
+      >
 
-    <!-- LEVEL 1 -->
+      <button class="escape-hotspot cabinet-spot"
+        type="button" data-action="cabinet"
+        aria-label="Examine wooden cabinet"
+        title="Examine cabinet"></button>
 
-    <div id="dungeon-level1">
+      <button class="escape-hotspot rock-spot"
+        type="button" data-action="rock"
+        aria-label="Examine loose stone"
+        title="Examine stone"></button>
 
-      <div class="dungeon-scene">
+      <button class="escape-hotspot chest-spot"
+        type="button" data-action="chest"
+        aria-label="Examine treasure chest"
+        title="Examine chest"></button>
 
-        <span class="dungeon-decoration torch-left"
-              aria-hidden="true">🔥</span>
+      <button class="escape-hotspot lever-spot"
+        type="button" data-action="lever"
+        aria-label="Examine wall lever"
+        title="Examine lever"></button>
 
-        <span class="dungeon-decoration torch-right"
-              aria-hidden="true">🔥</span>
+      <button class="escape-hotspot plaque-spot"
+        type="button" data-action="plaque"
+        aria-label="Examine stone symbols"
+        title="Examine symbols"></button>
 
-        <span class="dungeon-decoration dungeon-door"
-              aria-hidden="true">🚪</span>
-
-        <span class="dungeon-decoration dungeon-rock"
-              aria-hidden="true">🪨</span>
-
-        <button
-          type="button"
-          id="hidden-key"
-          onclick="findDungeonKey()"
-          aria-label="Collect the hidden golden key">
-          🗝️
-        </button>
-
-      </div>
-
-      <p>Hint: Search near the bottom of the dungeon!</p>
+      <button class="escape-hotspot door-spot"
+        type="button" data-action="door"
+        aria-label="Examine dungeon door"
+        title="Examine door"></button>
 
     </div>
 
-    <!-- LEVEL 2 -->
+    <div class="escape-interface">
 
-    <div id="dungeon-level2" hidden>
+      <h3>🎒 Your Inventory</h3>
 
-      <h3>🧩 The Guardian's Riddle</h3>
-
-      <p>
-        I have keys but no locks.
-        I have space but no rooms.
-        You can enter, but you cannot go inside.
-        What am I?
-      </p>
-
-      <div class="riddle-answers">
-
-        <button type="button"
-                onclick="answerDungeonRiddle('door')">
-          🚪 A Door
-        </button>
-
-        <button type="button"
-                onclick="answerDungeonRiddle('keyboard')">
-          ⌨️ A Keyboard
-        </button>
-
-        <button type="button"
-                onclick="answerDungeonRiddle('castle')">
-          🏰 A Castle
-        </button>
-
+      <div id="escape-inventory" aria-live="polite">
+        Your inventory is empty.
       </div>
 
-    </div>
-
-    <!-- LEVEL 3 -->
-
-    <div id="dungeon-level3" hidden>
-
-      <h3>💎 The Treasure Chamber</h3>
-
-      <p>
-        You've solved the riddle!
-        Your golden key is ready.
+      <p id="escape-message" role="status" aria-live="polite">
+        Look around carefully. Every object could hide a clue!
       </p>
 
-      <button type="button"
-              class="treasure-chest"
-              onclick="openDungeonTreasure()">
-        🎁
-        <span>Unlock the Treasure!</span>
+      <div id="escape-actions"></div>
+
+      <button type="button" id="escape-restart">
+        🔄 Restart Adventure
       </button>
 
     </div>
 
-    <!-- VICTORY -->
-
-    <div id="dungeon-victory" hidden>
-
-      <h2>🎉 Congratulations, Adventurer!</h2>
-
-      <div class="victory-treasure" aria-hidden="true">
-        💎👑💰
-      </div>
-
+    <div id="escape-victory" hidden>
+      <h2>🎉 You've Escaped!</h2>
       <p>
-        You found the hidden key,
-        solved the guardian's riddle,
-        and unlocked the treasure!
-      </p>
-
-      <p>
-        But your adventure doesn't have to end here...
+        Congratulations! You've solved the mysteries
+        of the Colourbound Dungeon!
       </p>
 
       <a class="buy-button"
-         href="https://a.co/d/07YGGGFf"
-         target="_blank"
-         rel="noopener noreferrer">
+        href="https://a.co/d/07YGGGFf"
+        target="_blank"
+        rel="noopener noreferrer">
         📚 Discover Dungeon Adventures on Amazon
       </a>
-
     </div>
-
-    <button type="button"
-            class="restart-dungeon"
-            onclick="restartDungeon()">
-      🔄 Play Again
-    </button>
 
   </div>
 
@@ -2436,116 +2344,231 @@ function downloadAdventure() {
   link.click();
 
 }
-  // =====================================
-// COLOURBOUND DUNGEON ADVENTURE GAME
-// =====================================
+// COLOURBOUND ESCAPE ROOM
 
-let dungeonStage = 1;
-let dungeonHasKey = false;
-let dungeonSolvedRiddle = false;
+const escapeState = {
+  rockFound: false,
+  cabinetOpened: false,
+  chestOpened: false,
+  leverFixed: false,
+  doorUnlocked: false,
+  escaped: false,
+  inventory: []
+};
 
-function showDungeonStage(stage) {
+const escapeMessage =
+  document.getElementById("escape-message");
 
-  dungeonStage = stage;
+const escapeInventory =
+  document.getElementById("escape-inventory");
 
-  document.getElementById("dungeon-level1").hidden =
-    stage !== 1;
+const escapeActions =
+  document.getElementById("escape-actions");
 
-  document.getElementById("dungeon-level2").hidden =
-    stage !== 2;
-
-  document.getElementById("dungeon-level3").hidden =
-    stage !== 3;
-
-  document.getElementById("dungeon-victory").hidden =
-    stage !== 4;
-
+function escapeSay(message) {
+  escapeMessage.textContent = message;
 }
 
-function findDungeonKey() {
-
-  if (dungeonStage !== 1) return;
-
-  dungeonHasKey = true;
-
-  document.getElementById("dungeon-title")
-    .textContent = "🧩 Level 2: The Guardian's Riddle";
-
-  document.getElementById("dungeon-message")
-    .textContent =
-      "Excellent! You found the golden key. Now solve the riddle!";
-
-  showDungeonStage(2);
-
+function escapeHas(item) {
+  return escapeState.inventory.includes(item);
 }
 
-function answerDungeonRiddle(answer) {
-
-  if (dungeonStage !== 2) return;
-
-  if (answer === "keyboard") {
-
-    dungeonSolvedRiddle = true;
-
-    document.getElementById("dungeon-title")
-      .textContent = "💎 Level 3: The Treasure Chamber";
-
-    document.getElementById("dungeon-message")
-      .textContent =
-        "Correct! A keyboard has keys, space, and Enter. You've unlocked the treasure chamber!";
-
-    showDungeonStage(3);
-
-  } else {
-
-    document.getElementById("dungeon-message")
-      .textContent =
-        "Not quite! Think of something with keys that you can type on. Try again!";
-
+function escapeAdd(item) {
+  if (!escapeHas(item)) {
+    escapeState.inventory.push(item);
   }
-
+  escapeRenderInventory();
 }
 
-function openDungeonTreasure() {
+function escapeRemove(item) {
+  escapeState.inventory =
+    escapeState.inventory.filter(x => x !== item);
+  escapeRenderInventory();
+}
 
-  if (
-    dungeonStage !== 3 ||
-    !dungeonHasKey ||
-    !dungeonSolvedRiddle
-  ) {
+function escapeRenderInventory() {
+  escapeInventory.replaceChildren();
+
+  if (!escapeState.inventory.length) {
+    escapeInventory.textContent =
+      "Your inventory is empty.";
     return;
   }
 
-  document.getElementById("dungeon-title")
-    .textContent = "🎉 Adventure Complete!";
-
-  document.getElementById("dungeon-message")
-    .textContent =
-      "You unlocked the treasure!";
-
-  showDungeonStage(4);
-
+  escapeState.inventory.forEach(item => {
+    const span = document.createElement("span");
+    span.className = "inventory-item";
+    span.textContent = item;
+    escapeInventory.appendChild(span);
+  });
 }
 
-function restartDungeon() {
-
-  dungeonHasKey = false;
-  dungeonSolvedRiddle = false;
-
-  document.getElementById("dungeon-title")
-    .textContent =
-      "🗝️ Level 1: Find the Hidden Key";
-
-  document.getElementById("dungeon-message")
-    .textContent =
-      "Look carefully around the dungeon. Can you find the golden key?";
-
-  showDungeonStage(1);
-
+function escapeChoice(label, callback) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", callback);
+  escapeActions.appendChild(button);
 }
 
-// Start the game at Level 1
-showDungeonStage(1);
+function escapeInteract(action) {
+  if (escapeState.escaped) return;
+
+  escapeActions.replaceChildren();
+
+  switch (action) {
+
+    case "rock":
+      if (!escapeState.rockFound) {
+        escapeState.rockFound = true;
+        escapeSay(
+          "You move the loose stone and discover a clue: Circle, Triangle, Square. Remember this order!"
+        );
+      } else {
+        escapeSay("The stone has already been moved.");
+      }
+      break;
+
+    case "plaque":
+      escapeSay(
+        "Three symbols are carved into the wall: Circle, Triangle, Square. Perhaps they relate to a hidden mechanism."
+      );
+      break;
+
+    case "cabinet":
+      if (escapeState.cabinetOpened) {
+        escapeSay("The cabinet is empty.");
+      } else if (!escapeState.rockFound) {
+        escapeSay(
+          "The cabinet has a strange symbol lock. Perhaps there's a clue somewhere in the room."
+        );
+      } else {
+        escapeSay("Enter the three-symbol combination.");
+        ["Circle", "Triangle", "Square"].forEach(
+          symbol => escapeChoice(symbol, () => {
+            escapeEnterSymbol(symbol);
+          })
+        );
+      }
+      break;
+
+    case "chest":
+      if (escapeState.chestOpened) {
+        escapeSay("The treasure chest is empty.");
+      } else if (escapeHas("🗝️ Small Key")) {
+        escapeState.chestOpened = true;
+        escapeRemove("🗝️ Small Key");
+        escapeAdd("⚙️ Metal Gear");
+        escapeSay(
+          "Click! The chest opens. Inside is a metal gear!"
+        );
+      } else {
+        escapeSay(
+          "The treasure chest is locked. You need a small key."
+        );
+      }
+      break;
+
+    case "lever":
+      if (escapeState.leverFixed) {
+        escapeSay("The lever is already activated.");
+      } else if (escapeHas("⚙️ Metal Gear")) {
+        escapeRemove("⚙️ Metal Gear");
+        escapeState.leverFixed = true;
+        escapeState.doorUnlocked = true;
+        escapeSay(
+          "You install the gear and pull the lever. A heavy lock clicks open behind the dungeon door!"
+        );
+      } else {
+        escapeSay(
+          "The lever is missing a gear. Find the missing part!"
+        );
+      }
+      break;
+
+    case "door":
+      if (escapeState.doorUnlocked) {
+        escapeState.escaped = true;
+        escapeSay("The dungeon door swings open!");
+        document.getElementById(
+          "escape-victory"
+        ).hidden = false;
+      } else {
+        escapeSay(
+          "The dungeon door is locked. A mechanism must release it."
+        );
+      }
+      break;
+  }
+}
+
+let escapeSequence = [];
+
+function escapeEnterSymbol(symbol) {
+  escapeSequence.push(symbol);
+
+  const correct = ["Circle", "Triangle", "Square"];
+
+  const index = escapeSequence.length - 1;
+
+  if (escapeSequence[index] !== correct[index]) {
+    escapeSequence = [];
+    escapeSay("That combination isn't right. Try again!");
+    return;
+  }
+
+  if (escapeSequence.length === 3) {
+    escapeState.cabinetOpened = true;
+    escapeSequence = [];
+    escapeActions.replaceChildren();
+    escapeAdd("🗝️ Small Key");
+    escapeSay(
+      "The cabinet unlocks! You discover a small golden key."
+    );
+  } else {
+    escapeSay(
+      "Correct so far! Choose the next symbol."
+    );
+  }
+}
+
+// Click objects in the scene
+
+document.querySelectorAll(
+  ".escape-hotspot"
+).forEach(button => {
+  button.addEventListener("click", () => {
+    escapeInteract(button.dataset.action);
+  });
+});
+
+// Restart the adventure
+
+document.getElementById(
+  "escape-restart"
+).addEventListener("click", () => {
+  escapeState.rockFound = false;
+  escapeState.cabinetOpened = false;
+  escapeState.chestOpened = false;
+  escapeState.leverFixed = false;
+  escapeState.doorUnlocked = false;
+  escapeState.escaped = false;
+  escapeState.inventory = [];
+  escapeSequence = [];
+
+  escapeActions.replaceChildren();
+  escapeRenderInventory();
+
+  document.getElementById(
+    "escape-victory"
+  ).hidden = true;
+
+  escapeSay(
+    "Look around carefully. Every object could hide a clue!"
+  );
+});
+
+escapeRenderInventory();
 </script>
 
 </body>
