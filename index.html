@@ -7,6 +7,96 @@
  
   <style>
     
+    /* COLOURBOUND ABOUT US */
+
+.about-section {
+  background: linear-gradient(
+    135deg,
+    #e0f7e9,
+    #d9f1ff
+  );
+  padding: 80px 20px;
+}
+
+.about-container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.about-heading h2 {
+  font-size: 2.5rem;
+  color: #174b3a;
+}
+
+.about-tagline {
+  font-style: italic;
+  color: #238b45;
+  font-size: 1.3rem;
+}
+
+.about-content {
+  background: white;
+  padding: 45px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-top: 35px;
+}
+
+.about-content h3 {
+  color: #176b4a;
+  font-size: 1.6rem;
+  margin-top: 30px;
+}
+
+.about-content p {
+  line-height: 1.9;
+  color: #42304d;
+}
+
+.about-quote {
+  background: linear-gradient(
+    135deg,
+    #d4f5dc,
+    #d6efff
+  );
+  padding: 25px;
+  border-radius: 20px;
+  margin: 35px 0;
+}
+
+.about-quote p {
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: bold;
+  color: #245b45;
+}
+
+.about-button {
+  display: inline-block;
+  background: #238b45;
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.about-button:hover {
+  background: #176b35;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .about-content {
+    padding: 25px 20px;
+  }
+
+  .about-heading h2 {
+    font-size: 2rem;
+  }
+}
     /* DUNGEON OBJECT CLOSE-UPS */
 
 .escape-closeup {
@@ -1597,17 +1687,178 @@ button:hover {
 
 </section>
 
-<section id="about">
-  <h2>❤️ About Colourbound</h2>
-  <p>
-    Colourbound Books brings storytelling and creativity
-    together through imaginative colouring adventures.
-  </p>
+<section id="about" class="about-section">
+
+  <div class="about-container">
+
+    <div class="about-heading">
+
+      <h2>❤️ The Story Behind Colourbound</h2>
+
+      <p class="about-tagline">
+        Where imagination meets storytelling.
+      </p>
+
+    </div>
+
+    <div class="about-content">
+
+      <h3>Welcome to Colourbound Books!</h3>
+
+      <p>
+        Colourbound Books was created with a simple idea:
+        stories should be more than something we read.
+        They should be adventures we experience.
+      </p>
+
+      <p>
+        By combining storytelling, imagination, and
+        creativity, Colourbound invites readers to
+        become part of the adventure.
+      </p>
+
+      <p>
+        From exploring mysterious dungeons and travelling
+        through space to discovering new places and
+        experiencing the changing seasons, every
+        Colourbound adventure offers something different.
+      </p>
+
+      <h3>🎨 More Than Just Colouring Books</h3>
+
+      <p>
+        At Colourbound, we believe creativity has
+        the power to bring stories to life.
+      </p>
+
+      <p>
+        Our colouring adventures encourage children
+        to explore their imagination, express themselves,
+        and enjoy the magic of storytelling.
+      </p>
+
+      <p>
+        We also believe in the joy of traditional
+        storytelling, which is why our collection
+        includes stories such as
+        Fable the Fox: The Wishing Stone.
+      </p>
+
+      <h3>🌟 Our Mission</h3>
+
+      <p>
+        Our mission is to inspire imagination,
+        encourage creativity, and create memorable
+        experiences through books.
+      </p>
+
+      <p>
+        Whether you're colouring your way through
+        an adventure or discovering a new story,
+        there's always something waiting to be
+        explored at Colourbound.
+      </p>
+
+      <div class="about-quote">
+
+        <p>
+          "Every story is an adventure.
+          Every colour brings it to life."
+        </p>
+
+      </div>
+
+      <a href="#books" class="about-button">
+        📚 Explore Our Books
+      </a>
+
+    </div>
+
+  </div>
+
 </section>
 
-<section id="contact">
-  <h2>✉️ Contact Colourbound</h2>
-  <p>Want to learn more? Stay tuned for ways to connect!</p>
+<section id="contact" class="contact-section">
+
+  <div class="contact-container">
+
+    <h2>✉️ Get in Touch With Colourbound</h2>
+
+    <p class="contact-intro">
+      We'd love to hear from you!
+    </p>
+
+    <p>
+      Whether you have a question about our books,
+      want to share your Colourbound experience,
+      or are interested in working together,
+      we're always happy to connect.
+    </p>
+
+    <div class="contact-grid">
+
+      <div class="contact-card">
+
+        <h3>📚 Book Inquiries</h3>
+
+        <p>
+          Have questions about our Colourbound books?
+          We'd be happy to help!
+        </p>
+
+      </div>
+
+      <div class="contact-card">
+
+        <h3>🤝 Collaborations</h3>
+
+        <p>
+          Interested in featuring Colourbound Books
+          in your store, school, or community?
+          Let's connect!
+        </p>
+
+      </div>
+
+      <div class="contact-card">
+
+        <h3>🎨 Share Your Creativity</h3>
+
+        <p>
+          We'd love to hear about your Colourbound
+          adventures and creative experiences!
+        </p>
+
+      </div>
+
+    </div>
+
+ <div class="contact-email">
+
+  <h3>📩 Email Colourbound</h3>
+
+  <p>
+    Have a question about our books,
+    a collaboration idea, or just want to say hello?
+    We'd love to hear from you!
+  </p>
+
+  <p>
+    📧 <strong>colourboundbooks@gmail.com</strong>
+  </p>
+
+  <a
+    href="mailto:colourboundbooks@gmail.com"
+    class="contact-button">
+
+    ✉️ Send Us an Email
+
+  </a>
+
+</div>
+
+  </div>
+
 </section>
   
 <script>
