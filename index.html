@@ -1238,6 +1238,7 @@ let adventureOriginal = null;
 let adventureHistory = [];
 let currentAdventure = "";
 let adventureLoadId = 0;
+let adventureMask = null;
 
 
 // Open selected adventure
@@ -1277,6 +1278,7 @@ document.getElementById("travel-colouring").hidden = true;
   currentAdventure = book;
   adventureOriginal = null;
   adventureHistory = [];
+  adventureMask = null;
 
   const loadId = ++adventureLoadId;
 
@@ -1314,8 +1316,52 @@ document.getElementById("travel-colouring").hidden = true;
       adventureCanvas.height
     );
 
+    if (book === "bible") {
+  adventureStatus.textContent = "Preparing colouring boundaries...";
+
+  const maskImage = new Image();
+
+  maskImage.onload = function() {
+    if (loadId !== adventureLoadId) return;
+
+    if (
+      maskImage.width !== adventureCanvas.width ||
+      maskImage.height !== adventureCanvas.height
+    ) {
+      adventureOriginal = null;
+      adventureStatus.textContent =
+        "The Bible mask and illustration must have matching dimensions.";
+      return;
+    }
+
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = maskImage.width;
+    maskCanvas.height = maskImage.height;
+
+    const maskCtx = maskCanvas.getContext("2d");
+    maskCtx.drawImage(maskImage, 0, 0);
+
+    adventureMask = maskCtx.getImageData(
+      0, 0, maskCanvas.width, maskCanvas.height
+    ).data;
+
     adventureStatus.textContent =
-      "Choose a colour and click inside an outlined area!";
+      "Ready! Choose a colour and start colouring.";
+  };
+
+  maskImage.onerror = function() {
+    if (loadId !== adventureLoadId) return;
+    adventureOriginal = null;
+    adventureStatus.textContent =
+      "Could not load bible-colouring-mask.png.";
+  };
+
+  maskImage.src = "bible-colouring-mask.png";
+
+} else {
+  adventureStatus.textContent =
+    "Choose a colour and click inside an outlined area!";
+}
 
   };
 
@@ -1423,13 +1469,37 @@ adventureCanvas.addEventListener(
 
     const visited = new Uint8Array(width * height);
     const stack = [startPixel];
+const startRegion = adventureMask
+  ? Math.max(
+      adventureMask[startIndex],
+      adventureMask[startIndex + 1],
+      adventureMask[startIndex + 2]
+    )
+  : null;
 
+const startChannel = adventureMask
+  ? [0, 1, 2].find(
+      c => adventureMask[startIndex + c] === startRegion
+    )
+  : null;
+    
     const tolerance = 15;
     let changed = false;
 
     while (stack.length) {
 
       const pixel = stack.pop();
+      
+      // Keep Bible colouring inside its selected mask region
+if (adventureMask) {
+  const maskIndex = pixel * 4;
+
+  if (
+    adventureMask[maskIndex + startChannel] < 200
+  ) {
+    continue;
+  }
+}
 
       if (visited[pixel]) continue;
 
