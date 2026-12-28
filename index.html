@@ -7,6 +7,184 @@
  
   <style>
     
+    /* COLOURBOUND DUNGEON GAME */
+
+.dungeon-game {
+  background: linear-gradient(135deg, #d4f5dc, #d6efff);
+  padding: 60px 20px;
+}
+
+.dungeon-room {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: 30px 20px;
+  background: #263b42;
+  color: white;
+  border: 5px solid #b89b57;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.dungeon-room h3 {
+  color: #ffe39a;
+  font-size: 1.6rem;
+}
+
+.dungeon-room p {
+  line-height: 1.6;
+}
+
+.dungeon-scene {
+  position: relative;
+  height: 320px;
+  max-width: 650px;
+  margin: 25px auto;
+  overflow: hidden;
+  border: 4px solid #8d7548;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 47px,
+      rgba(0,0,0,0.25) 48px,
+      rgba(0,0,0,0.25) 50px
+    ),
+    linear-gradient(135deg, #566b6d, #24373c);
+}
+
+.dungeon-decoration {
+  position: absolute;
+  font-size: 45px;
+  pointer-events: none;
+}
+
+.torch-left {
+  top: 20%;
+  left: 10%;
+}
+
+.torch-right {
+  top: 20%;
+  right: 10%;
+}
+
+.dungeon-door {
+  top: 35%;
+  left: 43%;
+  font-size: 90px;
+}
+
+.dungeon-rock {
+  bottom: 8%;
+  right: 17%;
+}
+
+#hidden-key {
+  position: absolute;
+  bottom: 12%;
+  left: 18%;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  font-size: 36px;
+  cursor: pointer;
+  transform: rotate(-25deg);
+  transition: transform 0.3s ease;
+}
+
+#hidden-key:hover {
+  transform: rotate(0deg) scale(1.3);
+}
+
+#hidden-key:focus-visible {
+  outline: 3px solid #ffe39a;
+  outline-offset: 3px;
+}
+
+.riddle-answers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.riddle-answers button {
+  background: #238b45;
+  color: white;
+  border-radius: 25px;
+  padding: 15px 25px;
+}
+
+.riddle-answers button:hover {
+  background: #176b35;
+}
+
+.treasure-chest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: 30px auto;
+  padding: 25px;
+  font-size: 65px;
+  background: transparent;
+  border: 2px solid #ffe39a;
+  border-radius: 20px;
+}
+
+.treasure-chest span {
+  font-size: 18px;
+  color: white;
+}
+
+.victory-treasure {
+  font-size: 65px;
+  margin: 25px auto;
+  animation: treasureBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes treasureBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.restart-dungeon {
+  margin-top: 30px;
+  background: #238b45;
+  color: white;
+}
+
+.dungeon-room [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .dungeon-scene {
+    height: 250px;
+  }
+
+  .dungeon-door {
+    font-size: 65px;
+  }
+
+  .dungeon-decoration {
+    font-size: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .victory-treasure {
+    animation: none;
+  }
+}
+
     /* MAGICAL INTERACTIVE STORYBOOK */
 
 .storybook-container {
@@ -1261,9 +1439,155 @@ button:hover {
   </p>
 
 </section>
-<section id="adventures">
-  <h2>🗝️ Colourbound Adventures</h2>
-  <p>Exciting interactive adventures are coming soon!</p>
+<section id="adventures" class="dungeon-game">
+
+  <h2>🏰 Colourbound Dungeon Adventures</h2>
+
+  <p>
+    Welcome, brave adventurer!
+    A mysterious treasure awaits deep inside
+    the Colourbound Dungeon.
+  </p>
+
+  <p>
+    Find the hidden key, solve the riddle,
+    and unlock the treasure!
+  </p>
+
+  <div class="dungeon-room">
+
+    <h3 id="dungeon-title">
+      🗝️ Level 1: Find the Hidden Key
+    </h3>
+
+    <p id="dungeon-message" role="status" aria-live="polite">
+      Look carefully around the dungeon.
+      Can you find the golden key?
+    </p>
+
+    <!-- LEVEL 1 -->
+
+    <div id="dungeon-level1">
+
+      <div class="dungeon-scene">
+
+        <span class="dungeon-decoration torch-left"
+              aria-hidden="true">🔥</span>
+
+        <span class="dungeon-decoration torch-right"
+              aria-hidden="true">🔥</span>
+
+        <span class="dungeon-decoration dungeon-door"
+              aria-hidden="true">🚪</span>
+
+        <span class="dungeon-decoration dungeon-rock"
+              aria-hidden="true">🪨</span>
+
+        <button
+          type="button"
+          id="hidden-key"
+          onclick="findDungeonKey()"
+          aria-label="Collect the hidden golden key">
+          🗝️
+        </button>
+
+      </div>
+
+      <p>Hint: Search near the bottom of the dungeon!</p>
+
+    </div>
+
+    <!-- LEVEL 2 -->
+
+    <div id="dungeon-level2" hidden>
+
+      <h3>🧩 The Guardian's Riddle</h3>
+
+      <p>
+        I have keys but no locks.
+        I have space but no rooms.
+        You can enter, but you cannot go inside.
+        What am I?
+      </p>
+
+      <div class="riddle-answers">
+
+        <button type="button"
+                onclick="answerDungeonRiddle('door')">
+          🚪 A Door
+        </button>
+
+        <button type="button"
+                onclick="answerDungeonRiddle('keyboard')">
+          ⌨️ A Keyboard
+        </button>
+
+        <button type="button"
+                onclick="answerDungeonRiddle('castle')">
+          🏰 A Castle
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- LEVEL 3 -->
+
+    <div id="dungeon-level3" hidden>
+
+      <h3>💎 The Treasure Chamber</h3>
+
+      <p>
+        You've solved the riddle!
+        Your golden key is ready.
+      </p>
+
+      <button type="button"
+              class="treasure-chest"
+              onclick="openDungeonTreasure()">
+        🎁
+        <span>Unlock the Treasure!</span>
+      </button>
+
+    </div>
+
+    <!-- VICTORY -->
+
+    <div id="dungeon-victory" hidden>
+
+      <h2>🎉 Congratulations, Adventurer!</h2>
+
+      <div class="victory-treasure" aria-hidden="true">
+        💎👑💰
+      </div>
+
+      <p>
+        You found the hidden key,
+        solved the guardian's riddle,
+        and unlocked the treasure!
+      </p>
+
+      <p>
+        But your adventure doesn't have to end here...
+      </p>
+
+      <a class="buy-button"
+         href="https://a.co/d/07YGGGFf"
+         target="_blank"
+         rel="noopener noreferrer">
+        📚 Discover Dungeon Adventures on Amazon
+      </a>
+
+    </div>
+
+    <button type="button"
+            class="restart-dungeon"
+            onclick="restartDungeon()">
+      🔄 Play Again
+    </button>
+
+  </div>
+
 </section>
 
 <section id="about">
@@ -2112,6 +2436,116 @@ function downloadAdventure() {
   link.click();
 
 }
+  // =====================================
+// COLOURBOUND DUNGEON ADVENTURE GAME
+// =====================================
+
+let dungeonStage = 1;
+let dungeonHasKey = false;
+let dungeonSolvedRiddle = false;
+
+function showDungeonStage(stage) {
+
+  dungeonStage = stage;
+
+  document.getElementById("dungeon-level1").hidden =
+    stage !== 1;
+
+  document.getElementById("dungeon-level2").hidden =
+    stage !== 2;
+
+  document.getElementById("dungeon-level3").hidden =
+    stage !== 3;
+
+  document.getElementById("dungeon-victory").hidden =
+    stage !== 4;
+
+}
+
+function findDungeonKey() {
+
+  if (dungeonStage !== 1) return;
+
+  dungeonHasKey = true;
+
+  document.getElementById("dungeon-title")
+    .textContent = "🧩 Level 2: The Guardian's Riddle";
+
+  document.getElementById("dungeon-message")
+    .textContent =
+      "Excellent! You found the golden key. Now solve the riddle!";
+
+  showDungeonStage(2);
+
+}
+
+function answerDungeonRiddle(answer) {
+
+  if (dungeonStage !== 2) return;
+
+  if (answer === "keyboard") {
+
+    dungeonSolvedRiddle = true;
+
+    document.getElementById("dungeon-title")
+      .textContent = "💎 Level 3: The Treasure Chamber";
+
+    document.getElementById("dungeon-message")
+      .textContent =
+        "Correct! A keyboard has keys, space, and Enter. You've unlocked the treasure chamber!";
+
+    showDungeonStage(3);
+
+  } else {
+
+    document.getElementById("dungeon-message")
+      .textContent =
+        "Not quite! Think of something with keys that you can type on. Try again!";
+
+  }
+
+}
+
+function openDungeonTreasure() {
+
+  if (
+    dungeonStage !== 3 ||
+    !dungeonHasKey ||
+    !dungeonSolvedRiddle
+  ) {
+    return;
+  }
+
+  document.getElementById("dungeon-title")
+    .textContent = "🎉 Adventure Complete!";
+
+  document.getElementById("dungeon-message")
+    .textContent =
+      "You unlocked the treasure!";
+
+  showDungeonStage(4);
+
+}
+
+function restartDungeon() {
+
+  dungeonHasKey = false;
+  dungeonSolvedRiddle = false;
+
+  document.getElementById("dungeon-title")
+    .textContent =
+      "🗝️ Level 1: Find the Hidden Key";
+
+  document.getElementById("dungeon-message")
+    .textContent =
+      "Look carefully around the dungeon. Can you find the golden key?";
+
+  showDungeonStage(1);
+
+}
+
+// Start the game at Level 1
+showDungeonStage(1);
 </script>
 
 </body>
