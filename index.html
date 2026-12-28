@@ -6,7 +6,265 @@
   <title>Colourbound Books</title>
  
   <style>
+    
+/* =====================================
+   MAGICAL COLOURBOUND HOMEPAGE
+===================================== */
 
+.magical-home {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  padding: 100px 20px;
+  background: linear-gradient(
+    120deg,
+    #8ee6a8,
+    #7ed8d4,
+    #8bc9f5,
+    #b8e8c8
+  );
+  background-size: 300% 300%;
+  animation: magicalGradient 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes magicalGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.magical-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  animation: magicalEntrance 1.5s ease both;
+}
+
+@keyframes magicalEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-label {
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #245b45;
+  font-weight: bold;
+}
+
+.magical-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.2;
+  margin: 25px 0;
+  color: #174b3a;
+  text-shadow: 0 3px 12px rgba(255,255,255,0.5);
+}
+
+.magical-title span {
+  display: block;
+  color: #176b4a;
+}
+
+.magical-subtitle {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: #245b45;
+}
+
+.magical-description {
+  max-width: 650px;
+  margin: 25px auto;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #244b46;
+}
+
+.magical-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 35px;
+}
+
+.magic-button {
+  display: inline-block;
+  padding: 16px 30px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.magic-button.primary {
+  background: #238b45;
+  color: white;
+  box-shadow: 0 6px 20px rgba(35,139,69,0.3);
+}
+
+.magic-button.secondary {
+  background: white;
+  color: #176b35;
+  border: 2px solid #238b45;
+}
+
+.magic-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.magic-button:focus-visible {
+  outline: 3px solid #174b3a;
+  outline-offset: 4px;
+}
+
+/* Floating Sparkles */
+
+.magic-sparkles span {
+  position: absolute;
+  font-size: 25px;
+  animation: sparkleFloat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.magic-sparkles span:nth-child(1) {
+  top: 12%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.magic-sparkles span:nth-child(2) {
+  top: 25%;
+  right: 12%;
+  animation-delay: 2s;
+}
+
+.magic-sparkles span:nth-child(3) {
+  bottom: 18%;
+  left: 18%;
+  animation-delay: 4s;
+}
+
+.magic-sparkles span:nth-child(4) {
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 1s;
+}
+
+.magic-sparkles span:nth-child(5) {
+  top: 50%;
+  left: 5%;
+  animation-delay: 3s;
+}
+
+.magic-sparkles span:nth-child(6) {
+  top: 10%;
+  right: 35%;
+  animation-delay: 5s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.3);
+    opacity: 1;
+  }
+}
+
+/* Floating Leaves */
+
+.floating-leaves span {
+  position: absolute;
+  font-size: 30px;
+  pointer-events: none;
+  animation: leafFloat 12s ease-in-out infinite;
+}
+
+.floating-leaves span:nth-child(1) {
+  top: 20%;
+  left: 25%;
+}
+
+.floating-leaves span:nth-child(2) {
+  bottom: 15%;
+  right: 25%;
+  animation-delay: 3s;
+}
+
+.floating-leaves span:nth-child(3) {
+  top: 60%;
+  right: 8%;
+  animation-delay: 6s;
+}
+
+.floating-leaves span:nth-child(4) {
+  bottom: 10%;
+  left: 8%;
+  animation-delay: 9s;
+}
+
+@keyframes leafFloat {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(25px, -35px) rotate(25deg);
+  }
+}
+
+/* Mobile Friendly */
+
+@media (max-width: 600px) {
+  .magical-home {
+    min-height: 450px;
+    padding: 75px 20px;
+  }
+
+  .magical-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .magical-description {
+    font-size: 1rem;
+  }
+
+  .magic-button {
+    width: 100%;
+    max-width: 280px;
+    box-sizing: border-box;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .magical-home,
+  .magical-content,
+  .magic-sparkles span,
+  .floating-leaves span {
+    animation: none;
+  }
+}
     /* Additional Colourbound Adventures */
     
 #travel-colouring[hidden] {
@@ -451,10 +709,59 @@ button:hover {
   </div>
 
 </nav>
-<header id="home">
-  <h1>Welcome to Colourbound Books</h1>
-  <p>Where stories come to life through colour.</p>
-  <button onclick="explore()">Begin Your Adventure ✨</button>
+<header id="home" class="magical-home">
+
+  <div class="magic-sparkles" aria-hidden="true">
+    <span>✨</span>
+    <span>⭐</span>
+    <span>✨</span>
+    <span>🌟</span>
+    <span>✨</span>
+    <span>⭐</span>
+  </div>
+
+  <div class="floating-leaves" aria-hidden="true">
+    <span>🍃</span>
+    <span>🌿</span>
+    <span>🍃</span>
+    <span>🌿</span>
+  </div>
+
+  <div class="magical-content">
+
+    <p class="welcome-label">
+      ✨ A World of Stories & Imagination ✨
+    </p>
+
+    <h1 class="magical-title">
+      Welcome to
+      <span>Colourbound Books</span>
+    </h1>
+
+    <p class="magical-subtitle">
+      Where stories come to life through colour.
+    </p>
+
+    <p class="magical-description">
+      Step into a world of creativity, imagination,
+      and unforgettable adventures.
+      Every page is a new journey waiting for you!
+    </p>
+
+    <div class="magical-buttons">
+
+      <a href="#books" class="magic-button primary">
+        📚 Explore Our Books
+      </a>
+
+      <a href="#colouring-gallery" class="magic-button secondary">
+        🎨 Start Colouring
+      </a>
+
+    </div>
+
+  </div>
+
 </header>
 
 <section id="books">
