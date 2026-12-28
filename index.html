@@ -7,6 +7,142 @@
  
   <style>
     
+    /* MAGICAL INTERACTIVE STORYBOOK */
+
+.storybook-container {
+  margin: 55px auto 0;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.storybook-container h2 {
+  color: #174b3a;
+  font-size: 2rem;
+}
+
+.storybook-image {
+  position: relative;
+  width: 100%;
+  margin: 30px auto;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.magic-book {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s ease;
+}
+
+.storybook-image:hover .magic-book {
+  transform: scale(1.02);
+}
+
+/* Clickable magical worlds */
+
+.world-hotspot {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  min-width: 28px;
+  padding: 0;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  box-shadow:
+    0 0 15px #fff,
+    0 0 25px #ffeb80;
+  cursor: pointer;
+  animation: magicalPulse 2.5s infinite;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.world-hotspot:hover {
+  background: rgba(255,255,255,0.65);
+  box-shadow: 0 0 30px #fff799;
+  animation-play-state: paused;
+}
+
+.world-hotspot:focus-visible {
+  outline: 3px solid #174b3a;
+  outline-offset: 3px;
+}
+
+@keyframes magicalPulse {
+  0%, 100% {
+    opacity: 0.7;
+    box-shadow: 0 0 10px #fff;
+  }
+
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px #fff799;
+  }
+}
+
+/* World positions */
+
+.dungeon-world {
+  left: 16%;
+  top: 49%;
+}
+
+.space-world {
+  left: 29%;
+  top: 20%;
+}
+
+.seasons-world {
+  left: 49%;
+  top: 17%;
+}
+
+.travel-world {
+  left: 72%;
+  top: 19%;
+}
+
+.jobs-world {
+  left: 88%;
+  top: 49%;
+}
+
+.bible-world {
+  left: 50%;
+  top: 48%;
+}
+
+.storybook-hint {
+  font-size: 1rem;
+  color: #245b45;
+  font-style: italic;
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .storybook-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .world-hotspot {
+    width: 11%;
+    min-width: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-hotspot {
+    animation: none;
+  }
+
+  .magic-book {
+    transition: none;
+  }
+}
 /* =====================================
    MAGICAL COLOURBOUND HOMEPAGE
 ===================================== */
@@ -749,7 +885,66 @@ button:hover {
     </p>
 
     <div class="magical-buttons">
+<div class="storybook-container">
 
+  <h2>✨ Explore the Worlds of Colourbound ✨</h2>
+
+  <p>
+    Every adventure begins with a story.
+    Tap a magical world to begin colouring!
+  </p>
+
+  <div class="storybook-image">
+
+    <img
+      src="colourbound-magical-book.png"
+      alt="An enchanted open book with six Colourbound adventure worlds"
+      class="magic-book"
+    >
+
+    <button class="world-hotspot dungeon-world"
+      onclick="openColouringPage('dungeon')"
+      aria-label="Explore Dungeon Adventures"
+      title="Dungeon Adventures">
+    </button>
+
+    <button class="world-hotspot space-world"
+      onclick="openColouringPage('space')"
+      aria-label="Explore Space Adventures"
+      title="Space Adventures">
+    </button>
+
+    <button class="world-hotspot seasons-world"
+      onclick="openColouringPage('seasons')"
+      aria-label="Explore 4 Seasons"
+      title="4 Seasons">
+    </button>
+
+    <button class="world-hotspot travel-world"
+      onclick="openColouringPage('travel')"
+      aria-label="Explore Travel"
+      title="Travel">
+    </button>
+
+    <button class="world-hotspot jobs-world"
+      onclick="openColouringPage('jobs')"
+      aria-label="Explore Jobs"
+      title="Jobs">
+    </button>
+
+    <button class="world-hotspot bible-world"
+      onclick="openColouringPage('bible')"
+      aria-label="Explore Bible Edition"
+      title="Bible Edition">
+    </button>
+
+  </div>
+
+  <p class="storybook-hint">
+    👆 Tap a glowing circle to explore an adventure!
+  </p>
+
+</div>
       <a href="#books" class="magic-button primary">
         📚 Explore Our Books
       </a>
