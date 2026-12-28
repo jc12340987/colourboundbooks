@@ -7,6 +7,76 @@
  
   <style>
     
+    /* DUNGEON OBJECT CLOSE-UPS */
+
+.escape-closeup {
+  background: #263b42;
+  color: white;
+  padding: 25px;
+  margin: 20px auto;
+  border: 4px solid #b89b57;
+  border-radius: 20px;
+  max-width: 800px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.escape-closeup[hidden] {
+  display: none;
+}
+
+.escape-closeup h3 {
+  color: #ffe39a;
+  font-size: 1.7rem;
+}
+
+.closeup-image {
+  width: 100%;
+  max-width: 650px;
+  aspect-ratio: 16 / 9;
+  margin: 20px auto;
+  border: 3px solid #b89b57;
+  border-radius: 15px;
+
+  background-image: url("colourbound-dungeon-room.png");
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  background-position: center;
+
+  box-sizing: border-box;
+}
+
+.closeup-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.closeup-buttons button {
+  background: #238b45;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 25px;
+}
+
+.closeup-buttons button:hover {
+  background: #176b35;
+}
+
+.closeup-buttons button:focus-visible {
+  outline: 3px solid #ffe39a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .escape-closeup {
+    padding: 15px;
+  }
+
+  .closeup-image {
+    background-size: 350% 350%;
+  }
+}
     /* COLOURBOUND 3D ESCAPE ROOM */
 
 .escape-game {
@@ -1458,7 +1528,36 @@ button:hover {
         title="Examine door"></button>
 
     </div>
+<!-- DUNGEON OBJECT CLOSE-UP -->
 
+<div id="escape-closeup" class="escape-closeup" hidden>
+
+  <h3 id="closeup-title">Examine Object</h3>
+
+  <div
+    id="closeup-image"
+    class="closeup-image"
+    role="img"
+    aria-label="Close-up of a dungeon object">
+  </div>
+
+  <p id="closeup-description">
+    Examine this object carefully.
+  </p>
+
+  <div class="closeup-buttons">
+
+    <button type="button" id="inspect-object">
+      🔍 Inspect Object
+    </button>
+
+    <button type="button" id="close-closeup">
+      ↩️ Return to Room
+    </button>
+
+  </div>
+
+</div>
     <div class="escape-interface">
 
       <h3>🎒 Your Inventory</h3>
@@ -2532,14 +2631,174 @@ function escapeEnterSymbol(symbol) {
   }
 }
 
-// Click objects in the scene
+// =====================================
+// DUNGEON OBJECT CLOSE-UP SYSTEM
+// =====================================
+
+const escapeCloseup =
+  document.getElementById("escape-closeup");
+
+const closeupImage =
+  document.getElementById("closeup-image");
+
+const closeupTitle =
+  document.getElementById("closeup-title");
+
+const closeupDescription =
+  document.getElementById("closeup-description");
+
+let selectedEscapeObject = null;
+
+
+// Object close-up settings
+
+const dungeonObjects = {
+
+  cabinet: {
+    title: "🗄️ Ancient Wooden Cabinet",
+    description:
+      "An old wooden cabinet stands against the wall. Its drawers might contain something useful.",
+    position: "8% 75%"
+  },
+
+  rock: {
+    title: "🪨 Mysterious Loose Stone",
+    description:
+      "This stone looks different from the others. Perhaps something is hidden underneath.",
+    position: "5% 100%"
+  },
+
+  chest: {
+    title: "🔐 Locked Treasure Chest",
+    description:
+      "A heavy wooden chest with an iron lock. What treasures could be hidden inside?",
+    position: "95% 80%"
+  },
+
+  lever: {
+    title: "⚙️ Ancient Wall Mechanism",
+    description:
+      "A rusty lever is attached to the wall. Part of its mechanism appears to be missing.",
+    position: "67% 45%"
+  },
+
+  plaque: {
+    title: "🔺 Mysterious Stone Symbols",
+    description:
+      "Three symbols are carved into the stone: a circle, triangle, and square.",
+    position: "95% 25%"
+  },
+
+  door: {
+    title: "🚪 Locked Dungeon Door",
+    description:
+      "A heavy wooden door blocks your escape. Its ancient locking mechanism looks complicated.",
+    position: "50% 50%"
+  }
+
+};
+
+
+// Open close-up
+
+function openEscapeCloseup(object) {
+
+  const selected = dungeonObjects[object];
+
+  if (!selected) return;
+
+  selectedEscapeObject = object;
+
+  closeupTitle.textContent = selected.title;
+
+  closeupDescription.textContent =
+    selected.description;
+
+  closeupImage.style.backgroundPosition =
+    selected.position;
+
+  closeupImage.setAttribute(
+    "aria-label",
+    selected.title
+  );
+
+  escapeCloseup.hidden = false;
+
+  escapeCloseup.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+}
+
+
+// Close close-up
+
+function closeEscapeCloseup() {
+
+  escapeCloseup.hidden = true;
+
+  selectedEscapeObject = null;
+
+}
+
+
+// Inspect selected object
+
+document.getElementById(
+  "inspect-object"
+).addEventListener("click", function() {
+
+  if (!selectedEscapeObject) return;
+
+  const object = selectedEscapeObject;
+
+  closeEscapeCloseup();
+
+  escapeInteract(object);
+
+  document.querySelector(
+    ".escape-interface"
+  ).scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+});
+
+
+// Return to dungeon room
+
+document.getElementById(
+  "close-closeup"
+).addEventListener("click", function() {
+
+  closeEscapeCloseup();
+
+  document.querySelector(
+    ".escape-scene"
+  ).scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+});
+
+
+// Make dungeon objects open close-ups
 
 document.querySelectorAll(
   ".escape-hotspot"
 ).forEach(button => {
-  button.addEventListener("click", () => {
-    escapeInteract(button.dataset.action);
+
+  button.addEventListener("click", function() {
+
+    openEscapeCloseup(
+      button.dataset.action
+    );
+
   });
+
 });
 
 // Restart the adventure
