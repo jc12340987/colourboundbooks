@@ -8,7 +8,11 @@
   <style>
 
     /* Additional Colourbound Adventures */
-
+    
+#travel-colouring[hidden] {
+  display: none;
+}
+    
 #adventure-colouring {
   background: linear-gradient(135deg, #e0f7e9, #d9f1ff);
   padding: 50px 20px;
@@ -617,7 +621,7 @@ button:hover {
 </div>
 
 </section>
-  <section id="travel-colouring">
+  <section id="travel-colouring" hidden>
 
   <h2>🌎 Colourbound Travel Adventure</h2>
 
@@ -1241,20 +1245,34 @@ let adventureLoadId = 0;
 function openColouringPage(book) {
 
   // Keep the existing Travel system
-  if (book === "travel") {
+ if (book === "travel") {
 
-    document.getElementById("travel-colouring")
-      .scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+  const travelSection =
+    document.getElementById("travel-colouring");
 
-    return;
-  }
+  const otherSection =
+    document.getElementById("adventure-colouring");
+
+  // Hide the other colouring activity
+  otherSection.hidden = true;
+
+  // Show Travel
+  travelSection.hidden = false;
+
+  travelSection.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  return;
+}
 
   const selected = adventureBooks[book];
 
   if (!selected) return;
+  
+// Hide Travel when another adventure is selected
+document.getElementById("travel-colouring").hidden = true;
 
   currentAdventure = book;
   adventureOriginal = null;
